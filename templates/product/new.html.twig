@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Добавить товар{% endblock %}
+
+{% block body %}
+    <h1>Добавить товар на склад</h1>
+    {% include '_flashes.html.twig' %}
+
+    {{ form_start(form) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.description) }}
+        {{ form_row(form.price) }}
+        {{ form_row(form.weight) }}
+        {{ form_row(form.warehouse) }}
+        <button type="submit">Добавить</button>
+    {{ form_end(form) }}
+
+    <p><a href="{{ path('product_index') }}">← К списку товаров</a></p>
+{% endblock %}

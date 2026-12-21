@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Товары{% endblock %}
+
+{% block body %}
+    <h1>Все товары</h1>
+{% include '_flashes.html.twig' %}
+    <p>
+        <a href="{{ path('product_new') }}">+ Добавить товар на склад</a> |
+        <a href="{{ path('warehouse_index') }}">Склады</a>
+    </p>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Цена, ₽</th>
+                <th>Вес, кг</th>
+                <th>Склад</th>
+                <th>Адрес склада</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.description ?? '—' }}</td>
+                    <td>{{ product.price|number_format(2, ',', ' ') }}</td>
+                    <td>{{ product.weight|number_format(3, ',', ' ') }}</td>
+                    <td>{{ product.warehouse.name }}</td>
+                    <td>{{ product.warehouse.address }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">Товаров пока нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

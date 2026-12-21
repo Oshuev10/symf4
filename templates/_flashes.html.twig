@@ -1,0 +1,10 @@
+<style>
+    .flash { padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+    .flash-success { background: #e6f7e6; }
+    .flash-error { background: #fde8e8; }
+</style>
+{% for type, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="flash flash-{{ type }}">{{ message }}</div>
+    {% endfor %}
+{% endfor %}
